@@ -4,12 +4,15 @@ class Program
 {
     static void Main(string[] args)
     {
+        // Список всих слів та перекладів
         List<TypeOfTranslation> dictionaries =
             new List<TypeOfTranslation>();
         
+        // Тип перекладу
         TypeOfTranslation englishUkrainian =
             new TypeOfTranslation("Англо-український");
         
+        // Тестові переклади
         WordEntry word1 = new WordEntry("hello");
         word1.Translations.Add("Привіт");
         word1.Translations.Add("Вітаю");
@@ -126,9 +129,9 @@ class TypeOfTranslation //Клас типу словника
     }
 }
 
-class AdminMenu //Адмін панель з усима методами
+class AdminMenu //Адмін панель з усіма методами
 {
-    public TypeOfTranslation? CreateDictionary()
+    public TypeOfTranslation? CreateDictionary() // Меню створення ловника
     {
         Console.Clear();
 
@@ -191,7 +194,7 @@ class AdminMenu //Адмін панель з усима методами
 
         return new TypeOfTranslation(type);
     }
-    public void ShowDictionaries(List<TypeOfTranslation> dictionaries)
+    public void ShowDictionaries(List<TypeOfTranslation> dictionaries) // Метод перегляду всих перекладів
     {
         Console.Clear();
         Console.WriteLine("=========================================");
@@ -211,7 +214,7 @@ class AdminMenu //Адмін панель з усима методами
             Console.WriteLine("-----------------------------------------");
         }
     }
-    public void OpenDictionary(List<TypeOfTranslation> dictionaries)
+    public void OpenDictionary(List<TypeOfTranslation> dictionaries) //Метод з можливістю обрати створенні словники
     {
         Console.Clear();
         Console.WriteLine("=========================================");
@@ -254,7 +257,7 @@ class AdminMenu //Адмін панель з усима методами
 
         Menu_2(selectedDictionary);
     }
-    public void Menu_2(TypeOfTranslation dictionary)
+    public void Menu_2(TypeOfTranslation dictionary) // Головне меню словника
 {
     bool work = true;
 
@@ -340,13 +343,13 @@ class AdminMenu //Адмін панель з усима методами
     }
 }
 
-private void PovtorMenu()
+private void PovtorMenu() // Метод для повторного повернення назад
 {
     Console.WriteLine();
     Console.WriteLine("Натисніть будь-яку клавішу...");
     Console.ReadKey();
 }
-    public void AddWords(TypeOfTranslation dictionary)
+    public void AddWords(TypeOfTranslation dictionary) // Метод додавання слова з кількістю перекладів та самими перекладами
     {
         Console.Clear();
         Console.WriteLine("========== ДОДАВАННЯ СЛОВА ==========");
@@ -385,7 +388,7 @@ private void PovtorMenu()
 
         Console.WriteLine("Слово та переклади успішно додано.");
     }
-    public void AllTranslation(TypeOfTranslation dictionary)
+    public void AllTranslation(TypeOfTranslation dictionary) // Метод який виводить список всих слів та їх переклади
     {
         Console.Clear();
 
@@ -416,7 +419,7 @@ private void PovtorMenu()
             number++;
         }
     }
-    public void Search(TypeOfTranslation dictionary)
+    public void Search(TypeOfTranslation dictionary) // Метод який шукає слово та його переклади
     {
         Console.Clear();
 
@@ -445,7 +448,7 @@ private void PovtorMenu()
             Console.WriteLine($"➜ {translation}");
         }
     }
-    public void ReplaceTranslation(TypeOfTranslation dictionary)
+    public void ReplaceTranslation(TypeOfTranslation dictionary) // Метод замінює один конкретний переклад у вибраному слові.
     {
         Console.Clear();
 
@@ -503,7 +506,7 @@ private void PovtorMenu()
 
         Console.WriteLine("Переклад успішно змінено.");
     }
-    public void DeleteWord(TypeOfTranslation dictionary)
+    public void DeleteWord(TypeOfTranslation dictionary) // Метод для видалення слова з перекладамит
     {
         Console.Clear();
 
@@ -527,7 +530,7 @@ private void PovtorMenu()
         Console.WriteLine();
         Console.WriteLine($"Слово \"{word}\" успішно видалено.");
     }
-    public void ReplaceWord(TypeOfTranslation dictionary)
+    public void ReplaceWord(TypeOfTranslation dictionary) // Метод який змінює слово а переклади залишаються
     {
         Console.Clear();
 
@@ -567,7 +570,7 @@ private void PovtorMenu()
         Console.WriteLine();
         Console.WriteLine("Слово успішно замінено.");
     }
-    public void DeleteTranslation(TypeOfTranslation dictionary)
+    public void DeleteTranslation(TypeOfTranslation dictionary) // Метод який видаляє один переклад але не останній
     {
         Console.Clear();
 
@@ -622,7 +625,7 @@ private void PovtorMenu()
         Console.WriteLine();
         Console.WriteLine("Переклад успішно видалено.");
     }
-    public void Save(TypeOfTranslation dictionary)
+    public void Save(TypeOfTranslation dictionary) // Метод збереження в файл
     {
         Console.Clear();
 
@@ -658,7 +661,7 @@ private void PovtorMenu()
 
         Console.WriteLine($"Словник успішно збережено у файл: {fileName}");
     }
-    public void Export(TypeOfTranslation dictionary)
+    public void Export(TypeOfTranslation dictionary) // Метод який зберігає одне слово з перекладами
     {
         Console.Clear();
 
